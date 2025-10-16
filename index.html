@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
+    />
+    <title>Pidima Chat - AI Documentation Assistant</title>
+    <link rel="stylesheet" href="styles/main.css" />
+    <link rel="stylesheet" href="styles/chat.css" />
+    <link rel="stylesheet" href="styles/responsive.css" />
+  </head>
+  <body>
+    <!-- Demo page content -->
+    <div class="demo-page">
+      <header class="demo-header">
+        <h1>Pidima Documentation Platform</h1>
+        <p>Welcome to our AI-powered documentation assistant demo</p>
+      </header>
+
+      <main class="demo-content">
+        <section class="demo-section">
+          <h2>Getting Started</h2>
+          <p>
+            This demo showcases our floating chat widget. The chat assistant can
+            help you with:
+          </p>
+
+          <div class="demo-instructions">
+            <div class="instruction">
+              <p>
+                <strong>Getting Started:</strong> Click the chat button in the
+                bottom right corner to start a conversation with our AI
+                assistant!
+              </p>
+            </div>
+          </div>
+
+          <p>The chat assistant can help you with:</p>
+          <ul>
+            <li>Documentation questions</li>
+            <li>Code explanations</li>
+            <li>Project guidance</li>
+            <li>File analysis</li>
+          </ul>
+        </section>
+
+        <section class="demo-section">
+          <h2>Features</h2>
+          <div class="feature-grid">
+            <div class="feature-card">
+              <h3>🤖 AI Assistant</h3>
+              <p>Get instant help with your documentation needs</p>
+            </div>
+            <div class="feature-card">
+              <h3>📁 File Support</h3>
+              <p>Upload and analyze files directly in the chat</p>
+            </div>
+            <div class="feature-card">
+              <h3>🌙 Dark Mode</h3>
+              <p>Switch between light and dark themes</p>
+            </div>
+            <div class="feature-card">
+              <h3>📱 Responsive</h3>
+              <p>Works perfectly on all devices</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Floating Chat Button -->
+    <button class="chat-trigger" id="chatTrigger" aria-label="Open chat">
+      <span class="chat-trigger__icon">💬</span>
+      <span class="chat-trigger__badge hidden" id="chatBadge">1</span>
+    </button>
+
+    <!-- Floating Chat Window -->
+    <div class="chat-popup hidden" id="chatPopup">
+      <div class="chat-container" id="chatContainer">
+        <!-- Chat Header -->
+        <header class="chat-header" id="chatHeader">
+          <div class="chat-header__info">
+            <div class="chat-header__avatar">
+              <div class="avatar">AI</div>
+            </div>
+            <div class="chat-header__details">
+              <h1 class="chat-header__title">Pidima Assistant</h1>
+              <p class="chat-header__status" id="statusText">Online</p>
+            </div>
+          </div>
+          <div class="chat-header__controls">
+            <button
+              class="btn-icon"
+              id="clearChat"
+              aria-label="Clear chat history"
+              title="Clear chat history"
+            >
+              <span class="clear-icon">🗑️</span>
+            </button>
+            <button
+              class="btn-icon"
+              id="minimizeChat"
+              aria-label="Minimize chat"
+            >
+              <span class="minimize-icon">−</span>
+            </button>
+            <button class="btn-icon" id="themeToggle" aria-label="Toggle theme">
+              <span class="theme-icon">🌙</span>
+            </button>
+            <button class="btn-icon" id="closeChat" aria-label="Close chat">
+              <span class="close-icon">×</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Chat Messages Area -->
+        <main
+          class="chat-messages"
+          id="messageList"
+          role="log"
+          aria-live="polite"
+          aria-label="Chat messages"
+        >
+          <!-- Welcome message will be inserted here -->
+        </main>
+
+        <!-- Typing Indicator -->
+        <div class="typing-indicator hidden" id="typingIndicator">
+          <div class="typing-indicator__avatar">
+            <div class="avatar avatar--small">AI</div>
+          </div>
+          <div class="typing-indicator__content">
+            <div class="typing-indicator__dots">
+              <div class="typing-indicator__dot"></div>
+              <div class="typing-indicator__dot"></div>
+              <div class="typing-indicator__dot"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chat Input Area -->
+        <footer class="chat-input-container">
+          <div class="chat-input">
+            <div class="input-wrapper">
+              <textarea
+                id="messageInput"
+                class="message-input"
+                placeholder="Type your message here..."
+                rows="1"
+                maxlength="1000"
+                aria-label="Type your message"
+              ></textarea>
+              <div class="input-actions">
+                <button
+                  class="btn-icon"
+                  id="emojiButton"
+                  aria-label="Add emoji"
+                >
+                  <span class="emoji-icon">😊</span>
+                </button>
+                <button
+                  class="btn-icon"
+                  id="attachButton"
+                  aria-label="Attach file"
+                >
+                  <span class="attach-icon">📎</span>
+                </button>
+              </div>
+            </div>
+            <button
+              class="send-button"
+              id="sendButton"
+              aria-label="Send message"
+            >
+              <span class="send-icon">➤</span>
+            </button>
+          </div>
+          <div class="input-info">
+            <span class="char-count" id="charCount">0/1000</span>
+            <span class="input-hint"
+              >Press Enter to send, Shift+Enter for new line</span
+            >
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <!-- Emoji Picker -->
+    <div class="emoji-picker hidden" id="emojiPicker">
+      <div class="emoji-picker__header">
+        <span class="emoji-picker__title">Choose an emoji</span>
+        <button
+          class="btn-close"
+          id="closeEmojiPicker"
+          aria-label="Close emoji picker"
+        >
+          ×
+        </button>
+      </div>
+      <div class="emoji-picker__content">
+        <div class="emoji-picker__category">
+          <div class="emoji-grid" id="emojiGrid">
+            <!-- Emojis will be populated by JavaScript -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- File Upload Modal -->
+    <div class="file-modal hidden" id="fileModal">
+      <div class="file-modal__backdrop"></div>
+      <div class="file-modal__content">
+        <div class="file-modal__header">
+          <h3>Attach File</h3>
+          <button
+            class="btn-close"
+            id="closeFileModal"
+            aria-label="Close file modal"
+          >
+            ×
+          </button>
+        </div>
+        <div class="file-modal__body">
+          <div class="file-drop-zone" id="fileDropZone">
+            <div class="file-drop-zone__content">
+              <span class="file-drop-zone__icon">📁</span>
+              <p class="file-drop-zone__text">
+                Drag and drop files here or click to browse
+              </p>
+              <input
+                type="file"
+                id="fileInput"
+                class="file-input"
+                multiple
+                accept="image/*,.pdf,.doc,.docx,.txt"
+              />
+              <button class="btn-secondary" id="browseFiles">
+                Browse Files
+              </button>
+            </div>
+          </div>
+          <div class="file-preview" id="filePreview">
+            <!-- File previews will be shown here -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="scripts/utils.js"></script>
+    <script src="scripts/ui.js"></script>
+    <script src="scripts/chat.js"></script>
+    <script src="scripts/app.js"></script>
+  </body>
+</html>
