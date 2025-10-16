@@ -159,23 +159,11 @@ const UI = {
    * Initialize theme system
    */
   initializeTheme() {
-    // Load saved theme or detect system preference
+    // Load saved theme or use light as default
     const savedTheme = StorageManager.loadTheme();
-    const systemTheme = Utils.prefersDarkMode() ? "dark" : "light";
-    const initialTheme = savedTheme || systemTheme;
+    const initialTheme = savedTheme || "light";
 
     this.applyTheme(initialTheme);
-
-    // Listen for system theme changes
-    if (window.matchMedia) {
-      window
-        .matchMedia("(prefers-color-scheme: dark)")
-        .addEventListener("change", (e) => {
-          if (!StorageManager.loadTheme()) {
-            this.applyTheme(e.matches ? "dark" : "light");
-          }
-        });
-    }
   },
 
   /**
